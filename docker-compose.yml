@@ -1,0 +1,30 @@
+services:
+  imageshrink:
+    build:
+      context: .
+      target: production
+      args:
+        VITE_MAX_UPLOAD_MB: ${VITE_MAX_UPLOAD_MB:-50}
+    container_name: imageshrink-web
+    ports:
+      - "${PORT:-8080}:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  imageshrink-dev:
+    profiles: ["dev"]
+    build:
+      context: .
+      target: dev
+    container_name: imageshrink-dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - VITE_MAX_UPLOAD_MB=${VITE_MAX_UPLOAD_MB:-50}

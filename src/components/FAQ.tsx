@@ -51,17 +51,17 @@ export const FAQ: React.FC = () => {
   return (
     <section
       id="faq"
-      className="border-t border-slate-200/80 bg-white py-16 dark:border-slate-800 dark:bg-slate-950"
+      className="border-t border-stone-200/80 bg-white py-16 dark:border-stone-800 dark:bg-stone-950"
     >
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <span className="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">
             FAQ
           </span>
-          <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+          <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-stone-900 sm:text-3xl dark:text-white">
             Frequently Asked Questions
           </h2>
-          <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-3 text-sm text-stone-600 dark:text-stone-400">
             Clear, honest answers about browser-side compression, quality, and target sizes.
           </p>
         </div>
@@ -75,7 +75,7 @@ export const FAQ: React.FC = () => {
             return (
               <div
                 key={item.question}
-                className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/50 transition-colors dark:border-slate-800 dark:bg-slate-900/60"
+                className="overflow-hidden rounded-2xl border border-stone-200 bg-stone-50/50 transition-colors dark:border-stone-800 dark:bg-stone-900/60"
               >
                 <button
                   id={buttonId}
@@ -83,11 +83,11 @@ export const FAQ: React.FC = () => {
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-100/70 sm:text-base dark:text-white dark:hover:bg-slate-800/50"
+                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-stone-900 transition-colors hover:bg-stone-100/70 sm:text-base dark:text-white dark:hover:bg-stone-800/50"
                 >
                   <span>{item.question}</span>
                   <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 ${
+                    className={`h-4 w-4 shrink-0 text-stone-500 transition-transform duration-200 ${
                       isOpen ? 'rotate-180 text-brand-600 dark:text-brand-400' : ''
                     }`}
                     aria-hidden="true"
@@ -106,7 +106,7 @@ export const FAQ: React.FC = () => {
                       transition={{ duration: 0.2 }}
                       className="overflow-hidden"
                     >
-                      <p className="border-t border-slate-200/70 px-5 py-4 text-sm leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                      <p className="border-t border-stone-200/70 px-5 py-4 text-sm leading-relaxed text-stone-600 dark:border-stone-800 dark:text-stone-300">
                         {item.answer}
                       </p>
                     </motion.div>

@@ -22,7 +22,7 @@ export const Hero: React.FC<HeroProps> = (props) => {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-gradient-to-b from-brand-50/70 via-white to-slate-50 pb-10 pt-10 sm:pb-14 sm:pt-14 dark:from-slate-900 dark:via-slate-950 dark:to-slate-950"
+      className="relative overflow-hidden bg-gradient-to-b from-brand-50/70 via-white to-stone-50 pb-10 pt-10 sm:pb-14 sm:pt-14 dark:from-stone-900 dark:via-stone-950 dark:to-stone-950"
     >
       {/* Subtle decorative radial blobs */}
       <div
@@ -37,19 +37,19 @@ export const Hero: React.FC<HeroProps> = (props) => {
           transition={{ duration: 0.4 }}
           className="mx-auto max-w-3xl text-center"
         >
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-white/90 px-3.5 py-1 text-xs font-semibold text-brand-700 shadow-sm dark:border-brand-800/70 dark:bg-slate-900 dark:text-brand-300">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-white/90 px-3.5 py-1 text-xs font-semibold text-brand-700 shadow-sm dark:border-brand-800/70 dark:bg-stone-900 dark:text-brand-300">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             Custom Target File Size Compression
           </span>
 
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
+          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-stone-900 sm:text-5xl dark:text-white">
             Compress Images.{' '}
-            <span className="bg-gradient-to-r from-brand-600 to-accent-600 bg-clip-text text-transparent dark:from-brand-400 dark:to-accent-400">
+            <span className="bg-gradient-to-r from-brand-500 to-accent-600 bg-clip-text text-transparent dark:from-brand-400 dark:to-accent-400">
               Not Quality.
             </span>
           </h1>
 
-          <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+          <p className="mt-4 text-base leading-relaxed text-stone-600 sm:text-lg dark:text-stone-300">
             Reduce image file sizes in seconds. Choose your desired file size, optimize
             quality, and download instantly.
           </p>

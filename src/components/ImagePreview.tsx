@@ -73,13 +73,13 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({
     <div className="space-y-3">
       {/* View Switcher */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <span className="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">
           Visual Comparison
         </span>
         <div
           role="group"
           aria-label="Comparison layout mode"
-          className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-800"
+          className="inline-flex rounded-xl border border-stone-200 bg-stone-100 p-0.5 dark:border-stone-700 dark:bg-stone-800"
         >
           <button
             type="button"
@@ -87,8 +87,8 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({
             aria-pressed={viewMode === 'slider'}
             className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
               viewMode === 'slider'
-                ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-900 dark:text-white'
-                : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                ? 'bg-white text-stone-900 shadow-sm dark:bg-stone-900 dark:text-white'
+                : 'text-stone-600 hover:text-stone-900 dark:text-stone-300 dark:hover:text-white'
             }`}
           >
             <SplitSquareHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
@@ -100,8 +100,8 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({
             aria-pressed={viewMode === 'side-by-side'}
             className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
               viewMode === 'side-by-side'
-                ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-900 dark:text-white'
-                : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                ? 'bg-white text-stone-900 shadow-sm dark:bg-stone-900 dark:text-white'
+                : 'text-stone-600 hover:text-stone-900 dark:text-stone-300 dark:hover:text-white'
             }`}
           >
             <Columns2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -116,7 +116,7 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
-          className="checkerboard-bg relative mx-auto h-72 w-full cursor-ew-resize select-none overflow-hidden rounded-2xl border border-slate-200 sm:h-96 dark:border-slate-700"
+          className="checkerboard-bg relative mx-auto h-72 w-full cursor-ew-resize select-none overflow-hidden rounded-2xl border border-stone-200 sm:h-96 dark:border-stone-700"
         >
           {/* Compressed (After) base layer */}
           <img
@@ -140,10 +140,10 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({
           </div>
 
           {/* Labels */}
-          <span className="pointer-events-none absolute left-3 top-3 rounded-lg bg-slate-900/75 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
+          <span className="pointer-events-none absolute left-3 top-3 rounded-lg bg-stone-900/75 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
             Original • {formatBytes(originalSize)}
           </span>
-          <span className="pointer-events-none absolute right-3 top-3 rounded-lg bg-brand-600/90 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
+          <span className="pointer-events-none absolute right-3 top-3 rounded-lg bg-accent-600/90 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
             Compressed • {formatBytes(compressedSize)}
           </span>
 
@@ -159,20 +159,20 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({
             style={{ left: `${sliderPos}%` }}
             className="absolute inset-y-0 z-10 -translate-x-1/2 cursor-ew-resize focus:outline-none"
           >
-            <div className="h-full w-0.5 bg-white shadow-[0_0_8px_rgba(15,23,42,0.45)]" />
-            <div className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-brand-600 text-white shadow-lg">
+            <div className="h-full w-0.5 bg-white shadow-[0_0_8px_rgba(28,25,23,0.45)]" />
+            <div className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br from-brand-500 to-accent-600 text-white shadow-lg">
               <MoveHorizontal className="h-4 w-4" aria-hidden="true" />
             </div>
           </div>
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-950">
-            <div className="flex items-center justify-between border-b border-slate-200 px-3.5 py-2 text-xs dark:border-slate-800">
-              <span className="font-semibold text-slate-700 dark:text-slate-200">
+          <div className="overflow-hidden rounded-2xl border border-stone-200 bg-stone-50 dark:border-stone-700 dark:bg-stone-950">
+            <div className="flex items-center justify-between border-b border-stone-200 px-3.5 py-2 text-xs dark:border-stone-800">
+              <span className="font-semibold text-stone-700 dark:text-stone-200">
                 Original
               </span>
-              <span className="text-slate-500 dark:text-slate-400">
+              <span className="text-stone-500 dark:text-stone-400">
                 {originalDimensions} • {formatBytes(originalSize)}
               </span>
             </div>
@@ -185,7 +185,7 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border border-brand-200 bg-brand-50/20 dark:border-brand-900/60 dark:bg-slate-950">
+          <div className="overflow-hidden rounded-2xl border border-brand-200 bg-brand-50/20 dark:border-brand-900/60 dark:bg-stone-950">
             <div className="flex items-center justify-between border-b border-brand-200/70 px-3.5 py-2 text-xs dark:border-brand-900/60">
               <span className="font-semibold text-brand-700 dark:text-brand-300">
                 Compressed

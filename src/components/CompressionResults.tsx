@@ -33,14 +33,14 @@ export const CompressionResults: React.FC<CompressionResultsProps> = ({
     return (
       <section
         aria-live="polite"
-        className="rounded-2xl border border-slate-200 bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900"
+        className="rounded-2xl border border-stone-200 bg-white p-6 shadow-card dark:border-stone-800 dark:bg-stone-900"
       >
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+            <h2 className="text-base font-bold text-stone-900 dark:text-white">
               Compressing {item.name}...
             </h2>
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
               Processing locally in a background Web Worker
             </p>
           </div>
@@ -48,7 +48,7 @@ export const CompressionResults: React.FC<CompressionResultsProps> = ({
             {item.progress}%
           </span>
         </div>
-        <div className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+        <div className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-stone-100 dark:bg-stone-800">
           <div
             className="h-full rounded-full bg-gradient-to-r from-brand-500 to-accent-600 transition-all duration-200"
             style={{ width: `${Math.max(8, item.progress)}%` }}
@@ -99,20 +99,20 @@ export const CompressionResults: React.FC<CompressionResultsProps> = ({
 
   if (item.status !== 'done' || !item.result) {
     return (
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900">
+      <section className="rounded-2xl border border-stone-200 bg-white p-6 shadow-card dark:border-stone-800 dark:bg-stone-900">
         <div className="flex flex-col items-center justify-center py-6 text-center">
           <img
             src={item.originalPreviewUrl}
             alt={item.name}
-            className="checkerboard-bg mb-4 max-h-56 rounded-xl border border-slate-200 object-contain p-1 dark:border-slate-700"
+            className="checkerboard-bg mb-4 max-h-56 rounded-xl border border-stone-200 object-contain p-1 dark:border-stone-700"
           />
-          <p className="text-sm font-semibold text-slate-900 dark:text-white">
+          <p className="text-sm font-semibold text-stone-900 dark:text-white">
             {item.name}
           </p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
             {item.originalWidth}×{item.originalHeight} • {formatMimeLabel(item.originalMimeType)} • {formatBytes(item.originalSize)}
           </p>
-          <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-3 text-xs text-stone-500 dark:text-stone-400">
             Choose your compression mode above and click{' '}
             <strong className="text-brand-600 dark:text-brand-400">Compress Image</strong> to
             preview and download.
@@ -134,17 +134,17 @@ export const CompressionResults: React.FC<CompressionResultsProps> = ({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25 }}
       aria-labelledby="compression-results-heading"
-      className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card sm:p-6 dark:border-slate-800 dark:bg-slate-900"
+      className="rounded-2xl border border-stone-200 bg-white p-5 shadow-card sm:p-6 dark:border-stone-800 dark:bg-stone-900"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 dark:border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 pb-4 dark:border-stone-800">
         <div>
           <h2
             id="compression-results-heading"
-            className="text-base font-bold text-slate-900 sm:text-lg dark:text-white"
+            className="text-base font-bold text-stone-900 sm:text-lg dark:text-white"
           >
             Compression Results
           </h2>
-          <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-0.5 truncate text-xs text-stone-500 dark:text-stone-400">
             {item.name}
           </p>
         </div>
@@ -153,7 +153,7 @@ export const CompressionResults: React.FC<CompressionResultsProps> = ({
           <button
             type="button"
             onClick={() => downloadCompressedItem(item)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-brand-600 to-accent-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:from-brand-700 hover:to-accent-700"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-brand-500 to-accent-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:from-brand-600 hover:to-accent-700"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             Download
@@ -162,7 +162,7 @@ export const CompressionResults: React.FC<CompressionResultsProps> = ({
             type="button"
             disabled={isCompressing}
             onClick={() => onCompressAgain(item.id)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 transition-colors hover:bg-stone-50 disabled:opacity-50 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700"
           >
             <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
             Compress Again
@@ -170,7 +170,7 @@ export const CompressionResults: React.FC<CompressionResultsProps> = ({
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-600 transition-colors hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Reset
@@ -268,21 +268,21 @@ const MetricCard: React.FC<MetricCardProps> = ({
   sublabel,
   highlight,
 }) => (
-  <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-3 dark:border-slate-800 dark:bg-slate-950/60">
-    <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">
+  <div className="rounded-xl border border-stone-100 bg-stone-50/80 p-3 dark:border-stone-800 dark:bg-stone-950/60">
+    <span className="block text-[11px] font-medium text-stone-500 dark:text-stone-400">
       {label}
     </span>
     <span
       className={`mt-1 block text-sm font-bold ${
         highlight
           ? 'text-emerald-600 dark:text-emerald-400'
-          : 'text-slate-900 dark:text-white'
+          : 'text-stone-900 dark:text-white'
       }`}
     >
       {value}
     </span>
     {sublabel && (
-      <span className="mt-0.5 block text-[10px] text-slate-500 dark:text-slate-400">
+      <span className="mt-0.5 block text-[10px] text-stone-500 dark:text-stone-400">
         {sublabel}
       </span>
     )}

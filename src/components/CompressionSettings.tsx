@@ -88,17 +88,17 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
   return (
     <section
       aria-labelledby="compression-settings-heading"
-      className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card sm:p-6 dark:border-slate-800 dark:bg-slate-900"
+      className="rounded-2xl border border-stone-200 bg-white p-5 shadow-card sm:p-6 dark:border-stone-800 dark:bg-stone-900"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 dark:border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 pb-4 dark:border-stone-800">
         <div>
           <h2
             id="compression-settings-heading"
-            className="text-base font-bold text-slate-900 sm:text-lg dark:text-white"
+            className="text-base font-bold text-stone-900 sm:text-lg dark:text-white"
           >
             Compression Settings
           </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-stone-500 dark:text-stone-400">
             Configure target size, quality, and output format
           </p>
         </div>
@@ -106,7 +106,7 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
         <button
           type="button"
           onClick={onResetSettings}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 px-3 py-1.5 text-xs font-medium text-stone-600 transition-colors hover:bg-stone-50 hover:text-stone-900 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-white"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           Reset Settings
@@ -115,7 +115,7 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
 
       {/* Mode Selection */}
       <div className="mt-5">
-        <span className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <span className="block text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">
           Compression Mode
         </span>
         <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-3" role="radiogroup" aria-label="Compression mode">
@@ -132,7 +132,7 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
                 className={`flex flex-col items-start rounded-xl border p-3.5 text-left transition-all ${
                   active
                     ? 'border-brand-500 bg-brand-50/70 ring-1 ring-brand-500/30 dark:border-brand-400 dark:bg-brand-950/40'
-                    : 'border-slate-200 bg-slate-50/50 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-800/30 dark:hover:border-slate-700'
+                    : 'border-stone-200 bg-stone-50/50 hover:border-stone-300 dark:border-stone-800 dark:bg-stone-800/30 dark:hover:border-stone-700'
                 }`}
               >
                 <div className="flex items-center gap-2">
@@ -140,14 +140,14 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
                     className={`h-4 w-4 ${
                       active
                         ? 'text-brand-600 dark:text-brand-400'
-                        : 'text-slate-500 dark:text-slate-400'
+                        : 'text-stone-500 dark:text-stone-400'
                     }`}
                   />
-                  <span className="text-sm font-semibold text-slate-900 dark:text-white">
+                  <span className="text-sm font-semibold text-stone-900 dark:text-white">
                     {mode.title}
                   </span>
                 </div>
-                <p className="mt-1 text-xs leading-snug text-slate-500 dark:text-slate-400">
+                <p className="mt-1 text-xs leading-snug text-stone-500 dark:text-stone-400">
                   {mode.subtitle}
                 </p>
               </button>
@@ -157,9 +157,9 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
       </div>
 
       {/* Mode-specific Controls */}
-      <div className="mt-5 rounded-xl border border-slate-100 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-slate-950/50">
+      <div className="mt-5 rounded-xl border border-stone-100 bg-stone-50/80 p-4 dark:border-stone-800 dark:bg-stone-950/50">
         {settings.mode === 'auto' && (
-          <div className="flex items-start gap-2.5 text-xs text-slate-600 dark:text-slate-300">
+          <div className="flex items-start gap-2.5 text-xs text-stone-600 dark:text-stone-300">
             <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-brand-600 dark:text-brand-400" aria-hidden="true" />
             <p className="leading-relaxed">
               <strong>Auto Compress</strong> balances perceptual quality and file size automatically
@@ -175,11 +175,11 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
               <div className="flex-1">
                 <label
                   htmlFor="target-size-input"
-                  className="block text-xs font-semibold text-slate-700 dark:text-slate-200"
+                  className="block text-xs font-semibold text-stone-700 dark:text-stone-200"
                 >
                   Desired Output File Size
                 </label>
-                <div className="mt-1.5 flex overflow-hidden rounded-xl border border-slate-300 bg-white focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-900">
+                <div className="mt-1.5 flex overflow-hidden rounded-xl border border-stone-300 bg-white focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-500/20 dark:border-stone-700 dark:bg-stone-900">
                   <input
                     id="target-size-input"
                     type="number"
@@ -192,7 +192,7 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
                       update({ targetSizeValue: Number.isNaN(val) ? 0 : val });
                     }}
                     placeholder="e.g. 200"
-                    className="w-full bg-transparent px-3.5 py-2 text-sm font-semibold text-slate-900 focus:outline-none dark:text-white"
+                    className="w-full bg-transparent px-3.5 py-2 text-sm font-semibold text-stone-900 focus:outline-none dark:text-white"
                   />
                   <select
                     aria-label="Target size unit"
@@ -200,7 +200,7 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
                     onChange={(e) =>
                       update({ targetSizeUnit: e.target.value as SizeUnit })
                     }
-                    className="border-l border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                    className="border-l border-stone-200 bg-stone-50 px-3 py-2 text-xs font-semibold text-stone-700 focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200"
                   >
                     <option value="KB">KB</option>
                     <option value="MB">MB</option>
@@ -216,7 +216,7 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
 
             {/* Presets */}
             <div>
-              <span className="block text-xs font-medium text-slate-500 dark:text-slate-400">
+              <span className="block text-xs font-medium text-stone-500 dark:text-stone-400">
                 Quick Presets
               </span>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -236,8 +236,8 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
                       }
                       className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
                         isMatch
-                          ? 'bg-brand-600 text-white shadow-sm'
-                          : 'border border-slate-200 bg-white text-slate-700 hover:border-brand-300 hover:text-brand-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-brand-500'
+                          ? 'bg-accent-600 text-white shadow-sm'
+                          : 'border border-stone-200 bg-white text-stone-700 hover:border-brand-300 hover:text-accent-600 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300 dark:hover:border-brand-500'
                       }`}
                     >
                       {preset.label}
@@ -253,10 +253,10 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
                 type="checkbox"
                 checked={settings.allowResize}
                 onChange={(e) => update({ allowResize: e.target.checked })}
-                className="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+                className="mt-0.5 h-4 w-4 rounded border-stone-300 accent-accent-600 text-accent-600 focus:ring-brand-500"
               />
-              <span className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                <strong className="font-semibold text-slate-800 dark:text-slate-100">
+              <span className="text-xs leading-relaxed text-stone-600 dark:text-stone-300">
+                <strong className="font-semibold text-stone-800 dark:text-stone-100">
                   Allow automatic resizing
                 </strong>{' '}
                 if quality reduction alone cannot reach the target size (aspect ratio is always preserved).
@@ -270,7 +270,7 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
             <div className="flex items-center justify-between">
               <label
                 htmlFor="custom-quality-slider"
-                className="text-xs font-semibold text-slate-700 dark:text-slate-200"
+                className="text-xs font-semibold text-stone-700 dark:text-stone-200"
               >
                 Compression Quality
               </label>
@@ -286,22 +286,22 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
               max={100}
               value={settings.customQuality}
               onChange={(e) => update({ customQuality: Number(e.target.value) })}
-              className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-brand-600 dark:bg-slate-700"
+              className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-stone-200 accent-accent-600 dark:bg-stone-700"
             />
 
-            <div className="flex justify-between text-[11px] text-slate-500 dark:text-slate-400">
+            <div className="flex justify-between text-[11px] text-stone-500 dark:text-stone-400">
               <span>1% (Smallest size)</span>
               <span>50%</span>
               <span>100% (Max quality)</span>
             </div>
 
             {imageCount === 1 && (
-              <label className="flex cursor-pointer items-center gap-2 pt-1 text-xs text-slate-600 dark:text-slate-300">
+              <label className="flex cursor-pointer items-center gap-2 pt-1 text-xs text-stone-600 dark:text-stone-300">
                 <input
                   type="checkbox"
                   checked={livePreviewEnabled}
                   onChange={(e) => onToggleLivePreview(e.target.checked)}
-                  className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+                  className="h-4 w-4 rounded border-stone-300 accent-accent-600 text-accent-600 focus:ring-brand-500"
                 />
                 Real-time compression preview when adjusting quality
               </label>
@@ -312,7 +312,7 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
 
       {/* Output Format Selection */}
       <div className="mt-5">
-        <span className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <span className="block text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">
           Output Format
         </span>
         <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4" role="radiogroup" aria-label="Output format">
@@ -327,8 +327,8 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
                 onClick={() => update({ outputFormat: fmt.value })}
                 className={`rounded-xl border px-3 py-2 text-xs font-semibold transition-all ${
                   active
-                    ? 'border-brand-500 bg-brand-600 text-white shadow-sm'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-600'
+                    ? 'border-accent-600 bg-accent-600 text-white shadow-sm'
+                    : 'border-stone-200 bg-white text-stone-700 hover:border-stone-300 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200 dark:hover:border-stone-600'
                 }`}
               >
                 {fmt.label}
@@ -336,7 +336,7 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
             );
           })}
         </div>
-        <p className="mt-2.5 flex items-start gap-2 text-xs text-slate-500 dark:text-slate-400">
+        <p className="mt-2.5 flex items-start gap-2 text-xs text-stone-500 dark:text-stone-400">
           <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-500" aria-hidden="true" />
           <span>
             <strong>Tip:</strong> JPEG and WebP are generally better for reducing file size, while
@@ -346,12 +346,12 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
       </div>
 
       {/* Primary Action */}
-      <div className="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-slate-100 pt-4 dark:border-slate-800">
+      <div className="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-stone-100 pt-4 dark:border-stone-800">
         <button
           type="button"
           disabled={imageCount === 0 || isCompressing || isInvalidTarget}
           onClick={onCompress}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-accent-600 px-6 py-3 text-sm font-semibold text-white shadow-md transition-all hover:from-brand-700 hover:to-accent-700 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-500 to-accent-600 px-6 py-3 text-sm font-semibold text-white shadow-md transition-all hover:from-brand-600 hover:to-accent-700 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
         >
           <Zap className="h-4 w-4" aria-hidden="true" />
           {isCompressing

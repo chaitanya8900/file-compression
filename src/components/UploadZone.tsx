@@ -98,7 +98,7 @@ export const UploadZone: React.FC<UploadZoneProps> = ({
         className={`group relative cursor-pointer rounded-2xl border-2 border-dashed p-6 text-center transition-all sm:p-10 ${
           isDragging
             ? 'border-brand-500 bg-brand-50/80 shadow-soft dark:border-brand-400 dark:bg-brand-950/40'
-            : 'border-slate-300 bg-white/90 hover:border-brand-400 hover:bg-brand-50/30 dark:border-slate-700 dark:bg-slate-900/90 dark:hover:border-brand-500 dark:hover:bg-slate-900'
+            : 'border-stone-300 bg-white/90 hover:border-brand-400 hover:bg-brand-50/30 dark:border-stone-700 dark:bg-stone-900/90 dark:hover:border-brand-500 dark:hover:bg-stone-900'
         }`}
       >
         <input
@@ -115,17 +115,17 @@ export const UploadZone: React.FC<UploadZoneProps> = ({
           <div
             className={`mb-4 flex h-14 w-14 items-center justify-center rounded-2xl transition-transform duration-200 group-hover:scale-105 ${
               isDragging
-                ? 'bg-brand-600 text-white'
+                ? 'bg-accent-600 text-white'
                 : 'bg-gradient-to-br from-brand-50 to-accent-100 text-brand-600 dark:from-brand-950 dark:to-accent-700/30 dark:text-brand-400'
             }`}
           >
             <UploadCloud className="h-7 w-7" aria-hidden="true" />
           </div>
 
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+          <h2 className="text-lg font-semibold text-stone-900 dark:text-white">
             {isDragging ? 'Drop your images here' : 'Drag & drop images here'}
           </h2>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
             Upload single or multiple images for instant browser-side compression
           </p>
 
@@ -136,7 +136,7 @@ export const UploadZone: React.FC<UploadZoneProps> = ({
               openFilePicker();
             }}
             disabled={isValidating}
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-accent-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:from-brand-700 hover:to-accent-700 hover:shadow disabled:opacity-60"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-500 to-accent-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:from-brand-600 hover:to-accent-700 hover:shadow disabled:opacity-60"
           >
             <FolderOpen className="h-4 w-4" aria-hidden="true" />
             {isValidating ? 'Validating files...' : 'Browse Files'}
@@ -144,14 +144,14 @@ export const UploadZone: React.FC<UploadZoneProps> = ({
 
           <div
             onClick={(e) => e.stopPropagation()}
-            className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-slate-500 dark:text-slate-400"
+            className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-stone-500 dark:text-stone-400"
           >
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3 py-1 font-medium text-stone-700 dark:bg-stone-800 dark:text-stone-300">
               <FileImage className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" aria-hidden="true" />
               Supported formats: JPG, PNG, WebP
             </span>
 
-            <label className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+            <label className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3 py-1 font-medium text-stone-700 dark:bg-stone-800 dark:text-stone-300">
               <span>Max upload:</span>
               <select
                 aria-label="Maximum upload size per image"
@@ -221,13 +221,13 @@ export const UploadZone: React.FC<UploadZoneProps> = ({
 
       {/* Uploaded Queue Strip */}
       {items.length > 0 && (
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-card dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-card dark:border-stone-800 dark:bg-stone-900">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+              <h3 className="text-sm font-semibold text-stone-900 dark:text-white">
                 Uploaded Images ({items.length})
               </h3>
-              <span className="text-xs text-slate-500 dark:text-slate-400">
+              <span className="text-xs text-stone-500 dark:text-stone-400">
                 Total: {formatBytes(items.reduce((acc, i) => acc + i.originalSize, 0))}
               </span>
             </div>
@@ -260,20 +260,20 @@ export const UploadZone: React.FC<UploadZoneProps> = ({
                   className={`flex cursor-pointer items-center gap-3 rounded-xl border p-2.5 transition-all ${
                     isSelected
                       ? 'border-brand-500 bg-brand-50/50 ring-1 ring-brand-500/30 dark:border-brand-400 dark:bg-brand-950/30'
-                      : 'border-slate-200 bg-slate-50/60 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-800/40 dark:hover:border-slate-700'
+                      : 'border-stone-200 bg-stone-50/60 hover:border-stone-300 dark:border-stone-800 dark:bg-stone-800/40 dark:hover:border-stone-700'
                   }`}
                 >
                   <img
                     src={item.originalPreviewUrl}
                     alt={item.name}
-                    className="checkerboard-bg h-12 w-12 shrink-0 rounded-lg border border-slate-200 object-cover dark:border-slate-700"
+                    className="checkerboard-bg h-12 w-12 shrink-0 rounded-lg border border-stone-200 object-cover dark:border-stone-700"
                   />
 
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-xs font-semibold text-slate-900 dark:text-white">
+                    <p className="truncate text-xs font-semibold text-stone-900 dark:text-white">
                       {item.name}
                     </p>
-                    <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                    <p className="mt-0.5 text-[11px] text-stone-500 dark:text-stone-400">
                       {item.originalWidth}×{item.originalHeight} • {formatMimeLabel(item.originalMimeType)} • {formatBytes(item.originalSize)}
                     </p>
                     {item.status === 'done' && item.result && (
@@ -296,7 +296,7 @@ export const UploadZone: React.FC<UploadZoneProps> = ({
                       onRemoveItem(item.id);
                     }}
                     aria-label={`Remove ${item.name}`}
-                    className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-200/70 hover:text-slate-700 dark:hover:bg-slate-700 dark:hover:text-slate-200"
+                    className="rounded-lg p-1.5 text-stone-400 transition-colors hover:bg-stone-200/70 hover:text-stone-700 dark:hover:bg-stone-700 dark:hover:text-stone-200"
                   >
                     <X className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
